@@ -1,4 +1,3 @@
-
 package com.example.myapplication;
 
 import android.os.Bundle;
@@ -9,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.data.ApiClient;
 import com.example.myapplication.data.ApiService;
 import com.example.myapplication.model.User;
+import android.content.Intent;
+import android.widget.Button;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -23,7 +24,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         apiResult = findViewById(R.id.apiResult);
         getUserData();
+        Button registerButton=findViewById(R.id.registerButton);
+
+        registerButton.setOnClickListener(v->{
+            Intent intent=new Intent(MainActivity.this, RegisterActivity.class);
+            startActivity(intent);
+        });
     }
+
 
     private void getUserData() {
 

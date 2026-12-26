@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F5F6FA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Developer Dashboard"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:gravity="center"
+        android:padding="12dp"/>
+
+    <Button
+        android:id="@+id/ProfileButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My Profile"/>
+
+    <Button
+        android:id="@+id/ProjectsButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My Projects"/>
+
+    <Button
+        android:id="@+id/TasksButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My Assigned Tasks"/>
+
+    <TextView
+        android:id="@+id/EmptyMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select My Projects or My Assigned Tasks."
+        android:textSize="16sp"
+        android:gravity="center"
+        android:padding="15dp"
+        android:textColor="#666666"/>
+
+    <ListView
+        android:id="@+id/ProjectsList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#CCCCCC"
+        android:dividerHeight="1dp"/>
+
+    <Button
+        android:id="@+id/LogoutButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Logout"/>
+
+</LinearLayout>

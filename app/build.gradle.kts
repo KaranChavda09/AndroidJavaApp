@@ -46,6 +46,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+
+    implementation ("com.github.bumptech.glide:glide:5.0.9")
+
     // Firebase version management
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
