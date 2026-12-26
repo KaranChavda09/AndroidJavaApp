@@ -18,6 +18,43 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
         <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".DeveloperDashboardActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ViewProjectsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ManageTasksActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminUserListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LabStaffDashboardActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.SplashActivity"
             android:exported="true">
             <intent-filter>
