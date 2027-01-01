@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -40,6 +41,39 @@
 
         <activity
             android:name=".ManageTasksActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BoardFamiliesActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HardwareInventoryActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".AdminBoardFamiliesActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".AdminHardwareInventoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BoardFamilyFormActivity"
+            android:exported="false"/>
+
+
+        <activity
+            android:name=".BoardFamilyDetailsActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HardwareDetailsActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HardwareInventoryFormActivity"
             android:exported="false" />
 
         <activity

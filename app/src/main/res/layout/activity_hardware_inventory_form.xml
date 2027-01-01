@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hardware Information"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="18dp" />
+
+        <EditText
+            android:id="@+id/HardwareName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Hardware Name"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/Model"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Model"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Board Family"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/BoardFamily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/Protocol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Protocol (Optional)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/SerialNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Serial Number (Optional)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/TotalQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Total Quantity"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/AvailableQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Available Quantity"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Availability Status"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/AvailabilityStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Maintenance Status"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/MaintenanceStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/AssignedDeveloper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Assigned Developer (Optional)"
+            android:inputType="textCapWords" />
+
+        <ProgressBar
+            android:id="@+id/LoadingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/SaveButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Hardware"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>

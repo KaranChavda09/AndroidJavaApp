@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F5F6FA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hardware Details"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:textColor="#222222"
+        android:padding="15dp"/>
+
+    <ProgressBar
+        android:id="@+id/LoadingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"/>
+
+    <LinearLayout
+        android:id="@+id/DetailsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/HardwareName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hardware Name"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/Model"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Model:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/BoardFamily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Board Family:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/TotalQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Quantity:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/AvailableQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Available Quantity:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/AvailabilityStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Availability:"
+            android:textStyle="bold"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/MaintenanceStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Maintenance:"
+            android:textStyle="bold"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/SerialNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Serial Number:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/AssignedDeveloper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Assigned Developer:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/CreatedAt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Created:"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/UpdatedAt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Updated:"
+            android:padding="8dp"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/EmptyMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hardware details not found."
+        android:gravity="center"
+        android:padding="20dp"
+        android:visibility="gone"/>
+
+</LinearLayout>

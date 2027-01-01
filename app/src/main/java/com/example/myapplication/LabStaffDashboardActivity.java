@@ -11,7 +11,7 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class LabStaffDashboardActivity extends AppCompatActivity {
 
-    Button viewProjectsButton;
+    Button viewProjectsButton,boardFamilyButton,hardwareInventoryButton;
     Button manageTasksButton;
     Button logoutButton;
 
@@ -25,6 +25,8 @@ public class LabStaffDashboardActivity extends AppCompatActivity {
         viewProjectsButton = findViewById(R.id.ViewProjectsButton);
         manageTasksButton = findViewById(R.id.ManageTasksButton);
         logoutButton = findViewById(R.id.LogoutButton);
+        boardFamilyButton=findViewById(R.id.BoardFamilyButton);
+        hardwareInventoryButton=findViewById(R.id.HardwareInventoryButton);
 
         auth = FirebaseAuth.getInstance();
 
@@ -34,6 +36,17 @@ public class LabStaffDashboardActivity extends AppCompatActivity {
                     ViewProjectsActivity.class
             );
             startActivity(intent);
+        });
+        hardwareInventoryButton.setOnClickListener(v -> {
+            startActivity(new Intent(
+                    LabStaffDashboardActivity.this,
+                    HardwareInventoryActivity.class
+            ));
+        });
+
+        boardFamilyButton.setOnClickListener(v -> {
+            startActivity(new Intent(LabStaffDashboardActivity.this,
+                    BoardFamiliesActivity.class));
         });
 
         manageTasksButton.setOnClickListener(v -> {

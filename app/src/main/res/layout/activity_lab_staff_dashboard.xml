@@ -23,10 +23,10 @@
         android:text="View Projects"
         app:backgroundTint="@null"
         android:background="@drawable/btn"
-        android:layout_marginTop="70dp"
+        android:layout_marginTop="50dp"
         android:layout_marginHorizontal="30dp"
-        android:textSize="39dp"
-        android:padding="15dp"/>
+        android:textSize="25dp"
+        android:padding="-15dp"/>
 
     <Button
         android:id="@+id/ManageTasksButton"
@@ -35,10 +35,34 @@
         android:text="Manage Tasks"
         app:backgroundTint="@null"
         android:background="@drawable/btn"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="30dp"
         android:layout_marginHorizontal="30dp"
-        android:textSize="39dp"
-        android:padding="15dp"/>
+        android:textSize="25dp"
+        android:padding="-15dp"/>
+
+    <Button
+        android:id="@+id/BoardFamilyButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Board Families"
+        app:backgroundTint="@null"
+        android:background="@drawable/btn"
+        android:textSize="25dp"
+        android:padding="-15dp"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="30dp"/>
+
+    <Button
+        android:id="@+id/HardwareInventoryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hardware Inverntory"
+        app:backgroundTint="@null"
+        android:background="@drawable/btn"
+        android:textSize="25dp"
+        android:padding="-15dp"
+        android:layout_marginHorizontal="35dp"
+        android:layout_marginTop="30dp"/>
 
     <Button
         android:id="@+id/LogoutButton"
@@ -47,9 +71,9 @@
         android:text="Logout"
         app:backgroundTint="@null"
         android:background="@drawable/btn"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="30dp"
         android:layout_marginHorizontal="30dp"
-        android:textSize="39dp"
-        android:padding="15dp"/>
+        android:textSize="25dp"
+        android:padding="-15dp"/>
 
 </LinearLayout>

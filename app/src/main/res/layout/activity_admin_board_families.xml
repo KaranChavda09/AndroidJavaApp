@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F5F6FA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Manage Board Families"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:gravity="center"
+        android:padding="12dp"/>
+
+    <EditText
+        android:id="@+id/SearchBoard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search family or model"
+        android:singleLine="true"
+        android:inputType="text"
+        android:padding="12dp"/>
+
+    <Button
+        android:id="@+id/AddBoardButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Board Family"/>
+
+    <TextView
+        android:id="@+id/BoardCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Board Families: 0"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:padding="10dp"/>
+
+    <ProgressBar
+        android:id="@+id/LoadingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/EmptyMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No board families available."
+        android:textSize="16sp"
+        android:gravity="center"
+        android:padding="20dp"
+        android:visibility="gone"/>
+
+    <ListView
+        android:id="@+id/BoardList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#CCCCCC"
+        android:dividerHeight="1dp"/>
+
+</LinearLayout>

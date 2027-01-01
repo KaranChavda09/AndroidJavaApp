@@ -10,7 +10,7 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class AdminDashboardActivity extends AppCompatActivity {
 
-    Button viewUsersButton, searchUsersButton;
+    Button viewUsersButton, searchUsersButton,boardFamilyButton,hardwareInventoryButton;
     Button manageStatusButton, logoutButton;
 
     FirebaseAuth auth;
@@ -24,6 +24,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
         searchUsersButton = findViewById(R.id.SearchUsersButton);
         manageStatusButton = findViewById(R.id.ManageStatusButton);
         logoutButton = findViewById(R.id.LogoutButton);
+        boardFamilyButton=findViewById(R.id.BoardFamilyButton);
+        hardwareInventoryButton=findViewById(R.id.HardwareInventoryButton);
 
         auth = FirebaseAuth.getInstance();
 
@@ -38,6 +40,14 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         logoutButton.setOnClickListener(v ->
                 logoutUser());
+
+        boardFamilyButton.setOnClickListener(v->{
+            startActivity(new Intent(AdminDashboardActivity.this, AdminBoardFamiliesActivity.class));
+        });
+        hardwareInventoryButton.setOnClickListener(view -> {
+            Intent intent=new Intent(AdminDashboardActivity.this,AdminHardwareInventoryActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void openUserList() {

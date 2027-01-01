@@ -35,6 +35,18 @@
         android:layout_height="wrap_content"
         android:text="My Assigned Tasks"/>
 
+    <Button
+        android:id="@+id/HardwareInventoryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hardware Inventory"/>
+
+    <Button
+        android:id="@+id/BoardFamiliesButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Board Families"/>
+
     <TextView
         android:id="@+id/EmptyMessage"
         android:layout_width="match_parent"
