@@ -25,7 +25,7 @@ import java.util.Arrays;
 
 public class DeveloperDashboardActivity extends AppCompatActivity {
 
-    Button profileButton, projectsButton, tasksButton, logoutButton;
+    Button profileButton, projectsButton, tasksButton, logoutButton,boardFamiliesButton,hardwareInventoryButton;
 
     FirebaseAuth auth;
     FirebaseFirestore db;
@@ -48,6 +48,8 @@ public class DeveloperDashboardActivity extends AppCompatActivity {
         projectsButton = findViewById(R.id.ProjectsButton);
         tasksButton = findViewById(R.id.TasksButton);
         logoutButton = findViewById(R.id.LogoutButton);
+        boardFamiliesButton=findViewById(R.id.BoardFamiliesButton);
+        hardwareInventoryButton=findViewById(R.id.HardwareInventoryButton);
 
         projectsList = findViewById(R.id.ProjectsList);
         emptyMessage = findViewById(R.id.EmptyMessage);
@@ -66,6 +68,18 @@ public class DeveloperDashboardActivity extends AppCompatActivity {
         projectsList.setVisibility(View.GONE);
         emptyMessage.setVisibility(View.VISIBLE);
         emptyMessage.setText("Select My Projects or My Assigned Tasks.");
+
+        boardFamiliesButton.setOnClickListener(v -> {
+            startActivity(new Intent(DeveloperDashboardActivity.this,
+                    BoardFamiliesActivity.class));
+        });
+
+        hardwareInventoryButton.setOnClickListener(v -> {
+            startActivity(new Intent(
+                    DeveloperDashboardActivity.this,
+                    HardwareInventoryActivity.class
+            ));
+        });
 
         profileButton.setOnClickListener(v -> {
             startActivity(new Intent(

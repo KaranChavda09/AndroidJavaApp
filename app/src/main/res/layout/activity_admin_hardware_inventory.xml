@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F5F6FA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Manage Hardware Inventory"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:gravity="center"
+        android:padding="12dp"/>
+
+    <EditText
+        android:id="@+id/SearchHardware"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search hardware, family or model"
+        android:singleLine="true"
+        android:inputType="text"
+        android:padding="12dp"/>
+
+    <Button
+        android:id="@+id/AddHardwareButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Hardware"/>
+
+    <TextView
+        android:id="@+id/HardwareCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Hardware Records: 0"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:padding="10dp"/>
+
+    <ProgressBar
+        android:id="@+id/LoadingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/EmptyMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hardware available."
+        android:textSize="16sp"
+        android:gravity="center"
+        android:padding="20dp"
+        android:visibility="gone"/>
+
+    <ListView
+        android:id="@+id/HardwareList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#CCCCCC"
+        android:dividerHeight="1dp"/>
+
+</LinearLayout>
