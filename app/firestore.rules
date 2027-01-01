@@ -1,0 +1,397 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================
+    // AUTHENTICATION AND ROLE FUNCTIONS
+    // =====================================
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function userExists() {
+      return isLoggedIn() &&
+        exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        );
+    }
+
+    function isAdmin() {
+      return userExists() &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == "admin" &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.status == "active";
+    }
+
+    function isActiveDeveloper() {
+      return userExists() &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == "developer" &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.status == "active";
+    }
+
+    function isActiveLabStaff() {
+      return userExists() &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == "lab_staff" &&
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.status == "active";
+    }
+
+    function canViewRecords() {
+      return isAdmin() ||
+        isActiveDeveloper() ||
+        isActiveLabStaff();
+    }
+
+
+    // =====================================
+    // USERS COLLECTION
+    // =====================================
+
+    match /users/{userId} {
+
+      allow read: if isAdmin() ||
+        (isLoggedIn() && request.auth.uid == userId);
+
+      // Public registration: Developer only.
+      allow create: if isLoggedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == "developer"
+        && request.resource.data.status == "active";
+
+      // Admin manages accounts.
+      // Users cannot change their own role or status.
+      allow update: if isAdmin()
+        || (
+          isLoggedIn()
+          && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.status == resource.data.status
+        );
+
+      allow delete: if isAdmin();
+    }
+
+
+    // =====================================
+    // BOARD FAMILIES COLLECTION
+    // =====================================
+
+    match /boardFamilies/{boardId} {
+
+      // All three active roles can read all board family statuses.
+      allow read: if canViewRecords();
+
+      // Admin creates board families.
+      allow create: if isAdmin()
+
+        && request.resource.data.keys().hasAll([
+          'familyName',
+          'model',
+          'protocol',
+          'status',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'familyName',
+          'model',
+          'protocol',
+          'description',
+          'status',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.familyName is string
+        && request.resource.data.familyName.size() > 0
+        && request.resource.data.familyName.size() <= 100
+
+        && request.resource.data.model is string
+        && request.resource.data.model.size() > 0
+        && request.resource.data.model.size() <= 100
+
+        && request.resource.data.protocol is string
+        && request.resource.data.protocol.size() > 0
+        && request.resource.data.protocol.size() <= 100
+
+        && (
+          !request.resource.data.keys().hasAny(['description'])
+          || request.resource.data.description is string
+        )
+
+        // Accept existing unavailable records.
+        && request.resource.data.status in [
+          'Active',
+          'Inactive',
+          'Archived',
+          'Unavailable',
+          'unavailable'
+        ]
+
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+
+      // Admin edits board families.
+      allow update: if isAdmin()
+
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly([
+            'familyName',
+            'model',
+            'protocol',
+            'description',
+            'status',
+            'updatedAt'
+          ])
+
+        && request.resource.data.familyName is string
+        && request.resource.data.familyName.size() > 0
+        && request.resource.data.familyName.size() <= 100
+
+        && request.resource.data.model is string
+        && request.resource.data.model.size() > 0
+        && request.resource.data.model.size() <= 100
+
+        && request.resource.data.protocol is string
+        && request.resource.data.protocol.size() > 0
+        && request.resource.data.protocol.size() <= 100
+
+        && (
+          !request.resource.data.keys().hasAny(['description'])
+          || request.resource.data.description is string
+        )
+
+        && request.resource.data.status in [
+          'Active',
+          'Inactive',
+          'Archived',
+          'Unavailable',
+          'unavailable'
+        ]
+
+        && request.resource.data.updatedAt == request.time;
+
+      // Only Admin can permanently delete.
+      allow delete: if isAdmin();
+    }
+
+
+    // =====================================
+    // HARDWARE INVENTORY COLLECTION
+    // =====================================
+
+    match /hardwareInventory/{hardwareId} {
+
+      // Admin can view hardware inventory.
+  allow get, list: if isAdmin();
+
+  // Developer can view hardware inventory.
+  allow get, list: if isActiveDeveloper();
+
+  // Lab Staff can view hardware inventory.
+  allow get, list: if isActiveLabStaff();
+
+
+      // Admin adds hardware.
+      allow create: if isAdmin()
+
+        && request.resource.data.keys().hasAll([
+          'hardwareName',
+          'boardFamily',
+          'model',
+          'totalQuantity',
+          'availableQuantity',
+          'availabilityStatus',
+          'maintenanceStatus',
+          'status',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'hardwareName',
+          'boardFamily',
+          'model',
+          'protocol',
+          'serialNumber',
+          'assignedDeveloper',
+          'totalQuantity',
+          'availableQuantity',
+          'availabilityStatus',
+          'maintenanceStatus',
+          'status',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        // Required text fields.
+        && request.resource.data.hardwareName is string
+        && request.resource.data.hardwareName.size() > 0
+        && request.resource.data.hardwareName.size() <= 100
+
+        && request.resource.data.boardFamily is string
+        && request.resource.data.boardFamily.size() > 0
+
+        && request.resource.data.model is string
+        && request.resource.data.model.size() > 0
+        && request.resource.data.model.size() <= 100
+
+        // Optional fields.
+        && (
+          !request.resource.data.keys().hasAny(['protocol'])
+          || request.resource.data.protocol is string
+        )
+
+        && (
+          !request.resource.data.keys().hasAny(['serialNumber'])
+          || request.resource.data.serialNumber is string
+        )
+
+        && (
+          !request.resource.data.keys().hasAny(['assignedDeveloper'])
+          || request.resource.data.assignedDeveloper is string
+        )
+
+        // Quantity validation.
+        && request.resource.data.totalQuantity is int
+        && request.resource.data.availableQuantity is int
+
+        && request.resource.data.totalQuantity > 0
+        && request.resource.data.availableQuantity >= 0
+
+        && request.resource.data.availableQuantity
+          <= request.resource.data.totalQuantity
+
+        // Availability validation.
+        && request.resource.data.availabilityStatus in [
+          'Available',
+          'Unavailable'
+        ]
+
+        // Maintenance validation.
+        && request.resource.data.maintenanceStatus in [
+          'Good',
+          'Under Maintenance',
+          'Damaged'
+        ]
+
+        // New hardware must be Active.
+        && request.resource.data.status == 'Active'
+
+        // Ownership and timestamps.
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+
+      // Admin edits hardware inventory.
+      allow update: if isAdmin()
+
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly([
+            'hardwareName',
+            'boardFamily',
+            'model',
+            'protocol',
+            'serialNumber',
+            'assignedDeveloper',
+            'totalQuantity',
+            'availableQuantity',
+            'availabilityStatus',
+            'maintenanceStatus',
+            'status',
+            'updatedAt'
+          ])
+
+        && request.resource.data.hardwareName is string
+        && request.resource.data.hardwareName.size() > 0
+        && request.resource.data.hardwareName.size() <= 100
+
+        && request.resource.data.boardFamily is string
+        && request.resource.data.boardFamily.size() > 0
+
+        && request.resource.data.model is string
+        && request.resource.data.model.size() > 0
+        && request.resource.data.model.size() <= 100
+
+        // Optional fields.
+        && (
+          !request.resource.data.keys().hasAny(['protocol'])
+          || request.resource.data.protocol is string
+        )
+
+        && (
+          !request.resource.data.keys().hasAny(['serialNumber'])
+          || request.resource.data.serialNumber is string
+        )
+
+        && (
+          !request.resource.data.keys().hasAny(['assignedDeveloper'])
+          || request.resource.data.assignedDeveloper is string
+        )
+
+        // Quantity validation.
+        && request.resource.data.totalQuantity is int
+        && request.resource.data.availableQuantity is int
+
+        && request.resource.data.totalQuantity > 0
+        && request.resource.data.availableQuantity >= 0
+
+        && request.resource.data.availableQuantity
+          <= request.resource.data.totalQuantity
+
+        // Availability validation.
+        && request.resource.data.availabilityStatus in [
+          'Available',
+          'Unavailable'
+        ]
+
+        // Maintenance validation.
+        && request.resource.data.maintenanceStatus in [
+          'Good',
+          'Under Maintenance',
+          'Damaged'
+        ]
+
+        // Hardware record status.
+        && request.resource.data.status in [
+          'Active',
+          'Inactive',
+          'Archived'
+        ]
+
+        && request.resource.data.updatedAt == request.time;
+
+      // Only Admin can permanently delete.
+      allow delete: if isAdmin();
+    }
+
+
+    // =====================================
+    // DEFAULT DENY
+    // =====================================
+
+    // No other collection is accessible unless
+    // an explicit permission is added above.
+  }
+}
